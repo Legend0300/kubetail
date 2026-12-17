@@ -1,0 +1,37 @@
+# Proof only, on Legend0300/kubetail, never for upstream: runs the new bats
+# file on the repo runner set's three OSes, as ci-repo.yml does on main.
+name: proof for 2396 bats
+on:
+  push:
+    branches: [proof/2396-bats]
+permissions:
+  contents: read
+jobs:
+  bats:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-26.04, macos-26, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install bats and shellcheck (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bats shellcheck
+      - name: Install bats (macOS)
+        if: runner.os == 'macOS'
+        run: brew install bats-core
+      - name: Install bats (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: npm install -g bats@1.13.0
+      - name: Run check-windows-hardening.bats
+        shell: bash
+        run: bats apps/desktop/scripts/check-windows-hardening.bats
+      - name: Run make lint-repo-sh (Linux)
+        if: runner.os == 'Linux'
+        run: make lint-repo-sh
