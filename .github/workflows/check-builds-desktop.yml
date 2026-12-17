@@ -1,4 +1,4 @@
-name: check-builds-desktop (proof for #2396: plan and build-windows only)
+name: check-builds-desktop (proof for #2396, windows only)
 
 # Builds Kubetail Desktop's .deb and .rpm as release-desktop.yml does, checks
 # their hardening, then installs them on Ubuntu 24.04 and on each distro of the
