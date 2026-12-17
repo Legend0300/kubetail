@@ -142,3 +142,4 @@ What differs here:
 | 2026-12-14 | [Each component keeps its files in a subfolder of the shared roots](2026-12-14-each-component-keeps-its-files-in-a-subfolder-of-the-shared-roots.md) | cross-cutting | Accepted |
 | 2026-12-15 | [Count each kind's failing objects on read](2026-12-15-count-each-kinds-failing-objects-on-read.md) | cross-cutting | Accepted |
 | 2026-12-15 | [Name the Local Server's binary kubetail-local-server](2026-12-15-name-the-local-server-binary-kubetail-local-server.md) | cross-cutting | Accepted |
+| 2026-12-17 | [Build the Windows binaries without Control Flow Guard](2026-12-17-build-the-windows-binaries-without-control-flow-guard.md) | repo | Accepted |
