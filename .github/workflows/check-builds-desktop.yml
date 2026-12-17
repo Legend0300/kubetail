@@ -20,8 +20,10 @@ name: check-builds-desktop (proof for #2396, windows only)
 # check-builds.yml calls this daily, holds the concurrency group and skips a
 # fork's scheduled run; a dispatch runs it alone.
 on:
-  workflow_call: {}
   workflow_dispatch: {}
+  push:
+    branches:
+      - proof/2396-windows-build
 
 permissions:
   contents: read
